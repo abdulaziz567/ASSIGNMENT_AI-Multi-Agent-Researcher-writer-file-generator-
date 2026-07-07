@@ -33,7 +33,7 @@ pip install -r requirements.txt
 
 ### 2. Get your API keys
 - **Google Gemini API key (FREE, no card)** → https://aistudio.google.com/apikey
-- **Tavily (web search) API key** → https://tavily.com/ (free tier is enough)
+- **Tavily (web search) API key** → https://tavily.com
 
 ### 3. Configure environment variables
 Copy `.env.example` to `.env` and fill in your keys:
@@ -101,4 +101,17 @@ Each agent is a separate Python class with a single responsibility (separation o
 - **Why plain Python instead of CrewAI/LangChain?** Easier to read, no framework "magic", every step (search → synthesize → write → export) is visible in the code — good for explaining logic line-by-line.
 - **Why Tavily for research?** It gives the Research Agent real, current web results instead of relying only on the LLM's training data — makes the article factually current.
 - **Extending it:** you could add a 4th "Editor/Reviewer Agent" that fact-checks or proofreads the article before the Document Agent runs, or a "SEO Agent" that adds meta descriptions/keywords.
-"# AI-Multi-Agent-Researcher-writer-file-generator-" 
+
+## ⚠️ A note about API keys (for whoever is reviewing/running this)
+
+This repo intentionally does **not** include a `.env` file, because that file holds private API keys and should never be committed to a public repository (see `.gitignore`).
+
+To run this project yourself:
+1. Copy `.env.example` to a new file named `.env`
+2. Get your own **free** keys:
+   - Gemini: https://aistudio.google.com/apikey
+   - Tavily: https://tavily.com/
+3. Paste them into your `.env` file
+4. Then follow the "Setup" steps above (`pip install -r requirements.txt` → `python main.py`)
+
+The code itself (the actual multi-agent logic) is fully visible in `agents/`, `orchestrator.py`, and `main.py` — no key is needed just to read/review the implementation.
